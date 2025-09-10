@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saylani Mass IT Training - Registration Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00401A;
+            --secondary: #3DAD36;
+            --accent: #F7C948;
+            --light: #F5F5F5;
+            --dark: #333333;
+            --gray: #777777;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Raleway', sans-serif;
+            color: var(--dark);
+            background-color: #f9f9f9;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 64, 26, 0.8), rgba(61, 173, 54, 0.8)), url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            animation: fadeIn 1s ease-in;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            animation: fadeIn 1.5s ease-in;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--dark);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            animation: fadeIn 2s ease-in;
+        }
+        
+        .btn:hover {
+            background-color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Courses Section */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .course-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .course-img {
+            height: 180px;
+            background-color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .course-content {
+            padding: 20px;
+        }
+        
+        .course-content h3 {
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .course-content p {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+        
+        /* Chatbot Section */
+        .chatbot-section {
+            background-color: var(--light);
+        }
+        
+        .chatbot-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        /* Chatbot Simulation */
+        .chatbot-simulation {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            background: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .chat-header img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        .chat-messages {
+            height: 300px;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            border-radius: 18px;
+            animation: fadeIn 0.5s;
+        }
+        
+        .bot-message {
+            background: #f0f0f0;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .user-message {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .chat-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            outline: none;
+            font-family: 'Raleway', sans-serif;
+        }
+        
+        .chat-input button {
+            margin-left: 10px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .chat-input button:hover {
+            background: var(--secondary);
+        }
+        
+        /* Registration Form */
+        .registration-form {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+            display: none;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Raleway', sans-serif;
+            outline: none;
+            transition: border 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--secondary);
+        }
+        
+        /* Benefits Section */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .benefit-card {
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .benefit-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .benefit-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        /* Success Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            animation: modalFadeIn 0.5s ease;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        /* Kommunicate Chat Widget Customization */
+        .km-widget {
+            z-index: 9999 !important;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 18px;
+        }
+        
+        .social-icons a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-graduation-cap" style="font-size: 2rem; color: var(--accent);"></i>
+                <div class="logo-text">Saylani Mass IT Training</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Courses</a></li>
+                    <li><a href="#chatbot">Registration</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Empowering Youth Through IT Education</h1>
+            <p>Register for Saylani Mass IT Training courses through our interactive chatbot and embark on a journey towards a successful career in technology.</p>
+            <a href="#chatbot" class="btn">Start Registration</a>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Courses</h2>
+                <p>We offer a wide range of IT courses designed to equip you with in-demand skills for the modern job market.</p>
+            </div>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-img">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3>Web Development</h3>
+                        <p>Learn front-end and back-end development technologies including HTML, CSS, JavaScript, and PHP.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-img">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3>Mobile App Development</h3>
+                        <p>Build cross-platform mobile applications using React Native and other modern frameworks.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-img">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3>Graphic Design</h3>
+                        <p>Master Adobe Creative Suite and learn principles of visual design and branding.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot Section -->
+    <section id="chatbot" class="section chatbot-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Register Through Our Chatbot</h2>
+                <p>Our intelligent chatbot will guide you through the registration process step by step.</p>
+            </div>
+            <div class="chatbot-container">
+                <div class="chatbot-simulation">
+                    <div class="chat-header">
+                        <i class="fas fa-robot" style="font-size: 24px; margin-right: 10px;"></i>
+                        <h3>Saylani Registration Bot</h3>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot-message">
+                            Hello! I'm here to help you register for Saylani Mass IT Training. Click the button below to start the registration process with our interactive chatbot.
+                        </div>
+                        <div class="message bot-message">
+                            <button id="openKommunicate" class="btn" style="background: var(--primary); color: white; margin: 10px 0;">
+                                Open Registration Chatbot
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="registration-form" id="registrationForm">
+                    <h3 style="text-align: center; margin-bottom: 20px; color: var(--primary);">Complete Your Registration</h3>
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="course">Select Course</label>
+                        <select id="course" required>
+                            <option value="">Select a course</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Mobile App Development">Mobile App Development</option>
+                            <option value="Graphic Design">Graphic Design</option>
+                            <option value="AI Chatbot">AI Chatbot</option>
+                            <option value="Data Science">Data Science</option>
+                        </select>
+                    </div>
+                    <button class="btn" id="submitForm" style="width: 100%;">Submit Registration</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose Saylani?</h2>
+                <p>We are committed to providing quality IT education with these benefits</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Free Education</h3>
+                    <p>All courses are completely free of cost for eligible students.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>Modern Labs</h3>
+                    <p>State-of-the-art computer labs with latest software and equipment.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Job Placement</h3>
+                    <p>Career guidance and job placement assistance for graduates.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>Certification</h3>
+                    <p>Recognized certification upon successful completion of courses.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <span class="modal-close" id="closeModal">&times;</span>
+            <div style="font-size: 4rem; color: #3DAD36; margin-bottom: 20px;">✅</div>
+            <h2 style="font-size: 1.8rem; font-weight: bold; color: #333; margin-bottom: 10px;">Registration Successful!</h2>
+            <p style="color: #777; margin-bottom: 30px;">Your registration with Saylani is complete</p>
+            
+            <div style="background: #f5f5f5; border-radius: 10px; padding: 20px; margin-bottom: 30px; text-align: left;">
+                <p><span style="font-weight: bold;">Name:</span> <span id="userName"></span></p>
+                <p><span style="font-weight: bold;">Phone:</span> <span id="userPhone"></span></p>
+                <p><span style="font-weight: bold;">Email:</span> <span id="userEmail"></span></p>
+                <p><span style="font-weight: bold;">Course:</span> <span id="userCourse"></span></p>
+                <p><span style="font-weight: bold;">Registration ID:</span> #<span id="userRegId"></span></p>
+            </div>
+
+            <button id="downloadCard" class="btn" style="background: #00401A; color: white; width: 100%; margin-bottom: 20px;">
+                📥 Download Registration Card
+            </button>
+            
+            <a href="#" style="color: #00401A; text-decoration: none;" id="returnHome">
+                ← Return to Homepage
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Saylani Mass IT Training</h3>
+                    <p>Providing quality free IT education to empower youth and transform lives.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Courses</a></li>
+                        <li><a href="#">Registration Process</a></li>
+                        <li><a href="#">Testimonials</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Address: Saylani Welfare Trust, Karachi, Pakistan</li>
+                        <li><i class="fas fa-phone"></i> Phone: +92 321 1234567</li>
+                        <li><i class="fas fa-envelope"></i> Email: info@saylaniit.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Saylani Mass IT Training. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Kommunicate Chat Widget -->
+    <script type="text/javascript">
+        (function(d, m){
+            var kommunicateSettings = {
+                "appId":"3832da23e7c0e78573d5caecd6b0ef4d5",
+                "popupWidget":true,
+                "automaticChatOpenOnNavigation":false, // Changed to false to control manually
+                "onInit": function() {
+                    // Listen for custom events from the chatbot
+                    Kommunicate.subscribeToEvent('RICH_MESSAGE', function(data) {
+                        if (data.message && data.message.metadata && 
+                            data.message.metadata.type === 'REGISTRATION_COMPLETE') {
+                            
+                            // Extract user data from metadata
+                            const userData = data.message.metadata;
+                            
+                            // Show success modal with user data
+                            document.getElementById('userName').textContent = userData.name;
+                            document.getElementById('userPhone').textContent = userData.phone;
+                            document.getElementById('userEmail').textContent = userData.email;
+                            document.getElementById('userCourse').textContent = userData.course;
+                            document.getElementById('userRegId').textContent = userData.regId;
+                            
+                            // Store registration data for download
+                            window.registrationData = userData;
+                            
+                            // Show the modal
+                            document.getElementById('successModal').style.display = 'flex';
+                        }
+                    });
+                }
+            };
+            
+            var s = document.createElement("script"); 
+            s.type = "text/javascript"; 
+            s.async = true;
+            s.src = "https://widget.kommunicate.io/v2/kommunicate.app";
+            var h = document.getElementsByTagName("head")[0]; 
+            h.appendChild(s);
+            window.kommunicate = m; 
+            m._globals = kommunicateSettings;
+        })(document, window.kommunicate || {});
+    </script>
+
+    <script>
+        // Chatbot simulation
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatMessages = document.getElementById('chatMessages');
+            const openKommunicateBtn = document.getElementById('openKommunicate');
+            const registrationForm = document.getElementById('registrationForm');
+            const submitForm = document.getElementById('submitForm');
+            const successModal = document.getElementById('successModal');
+            const closeModal = document.getElementById('closeModal');
+            const downloadCard = document.getElementById('downloadCard');
+            const returnHome = document.getElementById('returnHome');
+            
+            // Open Kommunicate chatbot
+            openKommunicateBtn.addEventListener('click', function() {
+                if (window.Kommunicate) {
+                    Kommunicate.openChat();
+                } else {
+                    alert('Chatbot is loading, please try again in a moment.');
+                }
+            });
+            
+            // Submit registration form
+            submitForm.addEventListener('click', function() {
+                // Get form values
+                const fullName = document.getElementById('fullName').value;
+                const phone = document.getElementById('phone').value;
+                const email = document.getElementById('email').value;
+                const course = document.getElementById('course').value;
+                
+                // Validate form
+                if (!fullName || !phone || !email || !course) {
+                    alert('Please fill all fields');
+                    return;
+                }
+                
+                // Generate registration ID
+                const regId = Math.floor(10000000 + Math.random() * 90000000);
+                
+                // Show success modal with user data
+                document.getElementById('userName').textContent = fullName;
+                document.getElementById('userPhone').textContent = phone;
+                document.getElementById('userEmail').textContent = email;
+                document.getElementById('userCourse').textContent = course;
+                document.getElementById('userRegId').textContent = regId;
+                
+                // Store registration data for download
+                window.registrationData = {
+                    name: fullName,
+                    phone: phone,
+                    email: email,
+                    course: course,
+                    regId: regId
+                };
+                
+                successModal.style.display = 'flex';
+            });
+            
+            // Close modal
+            closeModal.addEventListener('click', function() {
+                successModal.style.display = 'none';
+            });
+            
+            // Download registration card
+            downloadCard.addEventListener('click', function() {
+                if (!window.registrationData) {
+                    alert('No registration data available');
+                    return;
+                }
+                
+                const userData = window.registrationData;
+                
+                // Create a printable card
+                const cardContent = `
+                    <div style="padding: 20px; text-align: center; font-family: Arial, sans-serif; max-width: 500px;">
+                        <h2 style="color: #00401A;">Saylani Welfare Trust</h2>
+                        <h3 style="color: #3DAD36;">Mass IT Training Program</h3>
+                        <div style="border: 2px solid #00401A; padding: 20px; margin: 20px 0; border-radius: 10px;">
+                            <h3 style="color: #00401A;">Registration Certificate</h3>
+                            <p><strong>Name:</strong> ${userData.name}</p>
+                            <p><strong>Phone:</strong> ${userData.phone}</p>
+                            <p><strong>Email:</strong> ${userData.email}</p>
+                            <p><strong>Course:</strong> ${userData.course}</p>
+                            <p><strong>Registration ID:</strong> #${userData.regId}</p>
+                            <p><strong>Date:</strong> ${new Date().toLocaleDateString()}</p>
+                        </div>
+                        <p style="font-size: 12px; color: #777;">This certifies that the above individual has successfully registered for the Saylani Mass IT Training Program</p>
+                    </div>
+                `;
+                
+                // Open print dialog
+                const printWindow = window.open('', '_blank');
+                printWindow.document.write(`
+                    <html>
+                        <head>
+                            <title>Saylani Registration Card</title>
+                            <style>
+                                body { font-family: Arial, sans-serif; }
+                                @media print {
+                                    body { -webkit-print-color-adjust: exact; }
+                                }
+                            </style>
+                        </head>
+                        <body onload="window.print();">${cardContent}</body>
+                    </html>
+                `);
+                printWindow.document.close();
+            });
+            
+            // Return home
+            returnHome.addEventListener('click', function(e) {
+                e.preventDefault();
+                successModal.style.display = 'none';
+                window.scrollTo(0, 0);
+            });
+        });
+    </script>
+</body>
+</html>
